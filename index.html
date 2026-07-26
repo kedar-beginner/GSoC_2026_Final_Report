@@ -230,7 +230,7 @@
 <header>
   <div class="eyebrow">Google Summer of Code 2026 · ns-3</div>
   <h1>Flent Application API Integration and Validation in ns-3</h1>
-  <p class="subtitle">Bringing Flent's real-world congestion-control and AQM test suites — RRUL, TCP up/download, ping — natively into the ns-3 simulator, and proving the simulated output matches a Linux kernel ground truth.</p>
+  <p class="subtitle">Bringing Flent's real-world congestion-control and AQM test suites (RRUL, TCP upload/download, ping) natively into the ns-3 simulator, and proving the simulated output matches a Linux kernel ground truth.</p>
   <div class="meta-row">
     <div class="meta-item"><b>Student</b> — Kedar Kisan</div>
     <div class="meta-item"><b>Mentors</b> — Mohit P. Tahiliani, Tom Henderson</div>
@@ -311,7 +311,7 @@
       <div class="phase-id">Community<br>Bonding<br><span class="phase-week">May 1 – 24</span></div>
       <div>
         <div class="phase-title-row"><h3>Architecture &amp; Gap Analysis</h3><span class="badge badge-resolved">done</span></div>
-        <p>Set the project's validation strategy with mentors — Linux network namespaces over VMs — and got <code>ns-developers</code> approval to vendor <code>nlohmann/json</code>. Ran a <a href="https://docs.google.com/document/d/1zWdoSsG9kJsTipbXZxba15qtLhsJLFr6gNaJzU0hrvw/edit?usp=sharing" target="_blank">gap analysis</a> against real Flent <code>.conf</code> files to scope what the port would need, and moved tracking onto a GitLab Work Items board.</p>
+        <p>Set the project's validation strategy with mentors (Linux network namespaces over VMs) and got <code>ns-developers</code> approval to vendor <code>nlohmann/json</code>. Ran a <a href="https://docs.google.com/document/d/1zWdoSsG9kJsTipbXZxba15qtLhsJLFr6gNaJzU0hrvw/edit?usp=sharing" target="_blank">gap analysis</a> against real Flent <code>.conf</code> files to scope what the port would need, and moved tracking onto a GitLab Work Items board.</p>
       </div>
     </div>
  
@@ -319,7 +319,7 @@
       <div class="phase-id">Phase 1<br><span class="phase-week">Weeks 1–4</span></div>
       <div>
         <div class="phase-title-row"><h3>JSON Migration, Core Bug Fixes &amp; DSCP Marking</h3><span class="badge badge-resolved">done</span></div>
-        <p>Migrated to <code>nlohmann/json</code>, stood up the <code>netns</code> validation testbed, and worked through the core correctness bugs — the ping application lifecycle, the ping trace source, the inverted <code>maxDist</code> branch in <code>ProcessRawValues</code>, and DSCP marking on the return path. A throughput regression on ns-3.40/3.41 (~44 → 41.4 Mbps) turned out to be a legacy calibration issue rather than a real regression, and early ns-3-vs-Flent plot comparisons showed broadly similar results with a few gaps flagged for follow-up.</p>
+        <p>Migrated to <code>nlohmann/json</code>, stood up the <code>netns</code> validation testbed, and worked through the core correctness bugs: the ping application lifecycle, the ping trace source, the inverted <code>maxDist</code> branch in <code>ProcessRawValues</code>, and DSCP marking on the return path. A throughput regression on ns-3.40/3.41 (~44 → 41.4 Mbps) turned out to be a legacy calibration issue rather than a real regression, and early ns-3-vs-Flent plot comparisons showed broadly similar results with a few gaps flagged for follow-up.</p>
       </div>
     </div>
  
@@ -327,7 +327,7 @@
       <div class="phase-id">Phase 2<br><span class="phase-week">Weeks 5–8</span></div>
       <div>
         <div class="phase-title-row"><h3>Validation, Determinism &amp; Mainline Cleanup</h3><span class="badge badge-resolved">done</span></div>
-        <p>Confirmed the ns-3 output matched the Linux reference plots and closed out the last correctness bug (UDP ping arrays). The remainder of the phase went into mainline readiness: a reorganized self-contained test suite, deterministic timestamps, richer JSON metadata, and a full formatting/documentation cleanup pass — ending with the <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968" target="_blank">final merge request (#2968)</a>.</p>
+        <p>Confirmed the ns-3 output matched the Linux reference plots and closed out the last correctness bug (UDP ping arrays). The remainder of the phase went into mainline readiness: a reorganized self-contained test suite, deterministic timestamps, richer JSON metadata, and a full formatting/documentation cleanup pass, ending with the <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968" target="_blank">final merge request (#2968)</a>.</p>
       </div>
     </div>
   </section>
