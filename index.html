@@ -291,7 +291,7 @@
     <p><strong>Working branches:</strong> <code>GSoC-2026-flent-application</code> (core application work) and <code>nlohmann-json</code> (JSON library vendoring), both on <a href="https://gitlab.com/k.kedar/ns-3-dev" target="_blank">gitlab.com/k.kedar/ns-3-dev</a>.</p>
   </section>
 
-  <section id="commits">
+  <!-- <section id="commits">
     <div class="sec-head"><span class="sec-index">0x01</span><h2>Merge Requests &amp; Commits</h2></div>
     <p>All work for this project was developed on GitLab and submitted toward the ns-3 mainline. Below are the primary merge requests and tracking links:</p>
     <ul>
@@ -300,6 +300,57 @@
       <li><strong>Dependency MR:</strong> <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2963" target="_blank">Add Tos attribute to packet-sink (#2963)</a> — MR to add <code>Tos</code> attribute support to <code>packet-sink</code> application.</li>
       <li><strong>Work Items Board:</strong> <a href="https://gitlab.com/k.kedar/ns-3-dev/-/work_items?sort=created_date&state=opened&first_page_size=50" target="_blank">GitLab milestone tracker</a> — To-Dos tracking</li>
     </ul>
+    <p>The final commits focused on cleaning up the code for upstream integration. This included running <code>check-style-clang-format.py</code> for formatting, addressing <code>clang-tidy</code> warnings such as missing <code>override</code> specifiers, adding SPDX license identifiers to all new files, and standardizing Doxygen comments with <code>@</code> tags and parameter documentation.</p>
+  </section> -->
+
+  <section id="commits">
+    <div class="sec-head"><span class="sec-index">0x01</span><h2>Merge Requests &amp; Commits</h2></div>
+    <p>All work for this project was developed on GitLab and submitted toward the ns-3 mainline. Below are the primary merge requests and tracking links:</p>
+    
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+      <thead>
+        <tr style="border-bottom: 2px solid #ddd; text-align: left;">
+          <th style="padding: 10px;">Type</th>
+          <th style="padding: 10px;">Description</th>
+          <th style="padding: 10px;">Merge Request</th>
+          <th style="padding: 10px;">Commits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 10px;"><strong>Main Project MR</strong></td>
+          <td style="padding: 10px;">The core application, JSON integration, validation tests, and documentation. Commits on both working branches were squashed for a clean commit history before submission.</td>
+          <td style="padding: 10px;"><a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968" target="_blank">ns3::FlentApplication Core (#2968)</a></td>
+          <td style="padding: 10px; white-space: nowrap;">
+            <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968/commits" target="_blank">All Commits</a><br>
+            <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968/diffs?commit_id=79f6f02ebb3fcfee3fe9e91ca4c16f2896b4424f" target="_blank">Commit #1</a><br>
+            <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968/diffs?commit_id=446f2ad2e34b981145c4f8acb322e4f3070aca73" target="_blank">Commit #2</a>
+            <!-- <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968/diffs?commit_id=d48b6a6f38c1b8521149616e3db481e8b45d2565" target="_blank">Commit #3</a>
+            <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968/diffs?commit_id=3fbcf9ccb9309856746bfbc7dfb4aaaf63430a72" target="_blank">Commit #4</a>
+            <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968/diffs?commit_id=6276b52d00f16f734d1ce4b7a2a7079ac4a2ee36" target="_blank">Commit #5</a> -->
+          </td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 10px;"><strong>Dependency MR</strong></td>
+          <td style="padding: 10px;">A draft MR opened during community bonding to vendor <code>nlohmann/json</code> into the ns-3 <code>third-party/</code> directory, following a proposal to the ns-developers mailing list that was approved for this and future ns-3 projects.</td>
+          <td style="padding: 10px;"><a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2875" target="_blank">Vendor nlohmann/json (#2875)</a></td>
+          <td style="padding: 10px;"><a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2875/diffs?commit_id=bb1f1097ce46ac1d1409a0b58aa2ac5e47e45c67" target="_blank">Commits</a></td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 10px;"><strong>Dependency MR</strong></td>
+          <td style="padding: 10px;">MR to add <code>Tos</code> attribute support to the <code>packet-sink</code> application.</td>
+          <td style="padding: 10px;"><a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2963" target="_blank">Add Tos attribute to packet-sink (#2963)</a></td>
+          <td style="padding: 10px;"><a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2963/diffs?commit_id=fd82f224c255e2dfc20390ce65ff24057df974f8" target="_blank">Commits</a></td>
+        </tr>
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 10px;"><strong>Tracking</strong></td>
+          <td style="padding: 10px;">Work Items Board tracking project milestones and To-Dos.</td>
+          <td style="padding: 10px;"><a href="https://gitlab.com/k.kedar/ns-3-dev/-/work_items?sort=created_date&state=opened&first_page_size=50" target="_blank">GitLab Tracker</a></td>
+          <td style="padding: 10px;">-</td>
+        </tr>
+      </tbody>
+    </table>
+
     <p>The final commits focused on cleaning up the code for upstream integration. This included running <code>check-style-clang-format.py</code> for formatting, addressing <code>clang-tidy</code> warnings such as missing <code>override</code> specifiers, adding SPDX license identifiers to all new files, and standardizing Doxygen comments with <code>@</code> tags and parameter documentation.</p>
   </section>
 
