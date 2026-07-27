@@ -230,7 +230,7 @@
 <header>
   <div class="eyebrow">Google Summer of Code 2026 · ns-3</div>
   <h1>Flent Application API Integration and Validation in ns-3</h1>
-  <p class="subtitle">Bringing Flent's real-world congestion-control and AQM test suites (RRUL, TCP upload/download, ping) natively into the ns-3 simulator, and proving the simulated output matches a Linux kernel ground truth.</p>
+  <p class="subtitle">Native ns-3 support for generating Flent tests and traces compatible with the Flent GUI, to support network benchmarking studies in ns-3.</p>
   <div class="meta-row">
     <div class="meta-item"><b>Student</b> — Kedar Kisan</div>
     <div class="meta-item"><b>Mentors</b> — Mohit P. Tahiliani, Tom Henderson</div>
@@ -285,8 +285,8 @@
 
   <section id="overview">
     <div class="sec-head"><span class="sec-index">0x00</span><h2>Overview</h2></div>
-    <p><a href="https://flent.org" target="_blank" rel="noopener">Flent</a> (the Flexible Network Tester) is a network benchmarking tool, written in Python, that wraps well-known benchmarking tools such as <code>netperf</code> and <code>iperf</code> into aggregate, repeatable tests — including a family of tests for bufferbloat. A basic Flent Application API already existed in ns-3 as a wrapper around existing ns-3 applications; this project's job was to bring that wrapper up to date, make its output trustworthy, and get it into ns-3 mainline.</p>
-    <p>Concretely, the project had four goals: <strong>(1)</strong> update the prior implementation to match current ns-3-dev, <strong>(2)</strong> properly integrate a JSON library for Flent-style result handling, <strong>(3)</strong> validate the correctness of Flent results produced by ns-3 against a real Linux ground truth, and <strong>(4)</strong> add more Flent-style test examples useful to ns-3 users. As the project brief put it: the goal is to merge the Flent Application API into <strong>ns-3 mainline</strong>, not the app store.</p>
+    <p><a href="https://flent.org" target="_blank" rel="noopener">Flent</a> (the Flexible Network Tester) is a network benchmarking tool, written in Python, that wraps well-known benchmarking tools such as <code>netperf</code> and <code>iperf</code> into aggregate, repeatable tests — including a family of tests for bufferbloat. A basic Flent Application already existed in ns-3 as a wrapper around existing ns-3 applications; this project's job was to bring that wrapper up to date, check its output against Linux network namespaces output, and get it into ns-3 mainline.</p>
+    <p>Concretely, the project had four goals: <strong>(1)</strong> update the prior implementation to match current ns-3-dev, <strong>(2)</strong> integrate a JSON library for Flent-style result handling, <strong>(3)</strong> validate the correctness of Flent results produced by ns-3 against those obtained from a real Linux network namespace environment, and <strong>(4)</strong> add more Flent-style test examples useful to ns-3 users. As the project brief put it: the goal is to merge the Flent Application API into <strong>ns-3 mainline</strong>, not the app store.</p>
     <p><strong>About me</strong> — I'm a third-year undergraduate studying Mathematics and Computing at the Indian Institute of Technology, Guwahati. Alongside my interest in computer networks, I'm a competitive programmer and full-stack developer, and this project was a chance to bring those together in service of the ns-3 community.</p>
     <p><strong>Working branches:</strong> <code>GSoC-2026-flent-application</code> (core application work) and <code>nlohmann-json</code> (JSON library vendoring), both on <a href="https://gitlab.com/k.kedar/ns-3-dev" target="_blank">gitlab.com/k.kedar/ns-3-dev</a>.</p>
   </section>
@@ -295,7 +295,7 @@
     <div class="sec-head"><span class="sec-index">0x01</span><h2>Merge Requests &amp; Commits</h2></div>
     <p>All work for this project was developed on GitLab and submitted toward the ns-3 mainline. Below are the primary merge requests and tracking links:</p>
     <ul>
-      <li><strong>Main Project MR:</strong> <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968" target="_blank">Flent Application API integration (#2968)</a> — the core application, JSON integration, validation tests, and documentation. Commits on both working branches were squashed for a clean integration history before submission.</li>
+      <li><strong>Main Project MR:</strong> <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2968" target="_blank">Flent Application API integration (#2968)</a> — the core application, JSON integration, validation tests, and documentation. Commits on both working branches were squashed for a clean commit history before submission.</li>
       <li><strong>Dependency MR:</strong> <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2875" target="_blank">Vendor nlohmann/json library (#2875)</a> — a draft MR opened during community bonding to vendor <code>nlohmann/json</code> into the ns-3 <code>third-party/</code> directory, following a proposal to the <code>ns-developers</code> mailing list that was approved for this and future ns-3 projects.</li>
       <li><strong>Dependency MR:</strong> <a href="https://gitlab.com/nsnam/ns-3-dev/-/merge_requests/2963" target="_blank">Add Tos attribute to packet-sink (#2963)</a> — MR to add <code>Tos</code> attribute support to <code>packet-sink</code> application.</li>
       <li><strong>Work Items Board:</strong> <a href="https://gitlab.com/k.kedar/ns-3-dev/-/work_items?sort=created_date&state=opened&first_page_size=50" target="_blank">GitLab milestone tracker</a> — To-Dos tracking</li>
@@ -343,13 +343,13 @@
       </thead>
       <tbody>
         <tr>
-          <td>Standalone ping test never actually ran</td>
-          <td class="mono">The ping branch of <code>StartApplication</code> never called <code>Start()</code>/<code>Stop()</code> on its <code>ApplicationContainer</code> — the tcp_upload, tcp_download, and rrul branches did; this one just didn't.</td>
+          <td>ping test in StartApplication was not being initiated</td>
+          <td class="mono">The ping branch of <code>StartApplication</code> was not calling <code>Start()</code>/<code>Stop()</code> on its <code>ApplicationContainer</code> — the tcp_upload, tcp_download, and rrul branches did; this one just didn't.</td>
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
         <tr>
           <td>Ping results always empty, averages showing up as <code>-nan</code></td>
-          <td class="mono">The trace callback was listening on an <code>"Rx"</code> trace source that doesn't exist on ns-3's <code>Ping</code> application. Rewired it to <code>"Rtt"</code> and updated the signature to <code>(uint16_t seq, Time rtt)</code> to match.</td>
+          <td class="mono">The trace callback was listening on an <code>"Rx"</code> trace source that no longer exist on ns-3's <code>Ping</code> application. Changed the code to use <code>"Rtt"</code> and updated the function signature to <code>(uint16_t seq, Time rtt)</code> to match the change and align with the current ns-3.</td>
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
         <tr>
@@ -358,18 +358,18 @@
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
         <tr>
-          <td>DSCP markings vanished on the way back</td>
-          <td class="mono">TCP ACKs and UDP echo replies both came back as CS0 regardless of the flow's actual class. Traced it through <code>SetAttribute → m_tos → SetIpTos → SocketIpTosTag → Ipv4L3Protocol</code> — <code>UdpEchoServer</code> already handled <code>Tos</code> correctly, <code>PacketSink</code> just never had the attribute.</td>
+          <td>DSCP markings were not set on the packets way back</td>
+          <td class="mono">TCP ACKs and UDP echo replies both came back as CS0 regardless of the flow's actual class. Traced it through <code>SetAttribute -> m_tos -> SetIpTos -> SocketIpTosTag -> Ipv4L3Protocol</code> — <code>UdpEchoServer</code> already handled <code>Tos</code> correctly, <code>PacketSink</code> had the attribute but it was removed in a refactor in one of the earlier release.</td>
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
         <tr>
-          <td>Throughput quietly dropped on newer ns-3 releases</td>
-          <td class="mono">~44 Mbps on 3.36–3.39 became ~41.4 Mbps on 3.40/3.41. Replaying the same logic against 3.36.1 showed it wasn't a regression at all — the original <code>ProcessRawValues</code> had a calibration bug that had been there the whole time.</td>
+          <td>Throughput dropped on newer ns-3 releases</td>
+          <td class="mono">~44 Mbps on 3.36–3.39 became ~41.4 Mbps on 3.40/3.41. Replaying the same logic against 3.36.1 showed it wasn't a regression at all. the original <code>ProcessRawValues</code> had a calibration bug that had been there the whole time.</td>
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
         <tr>
           <td>UDP ping arrays stayed empty in the RRUL output</td>
-          <td class="mono"><code>UdpEchoClient</code> was still using the deprecated <code>RemoteAddress</code>/<code>RemotePort</code> attributes, which compile fine but silently leave the port at 0. Switched to the unified <code>Remote</code> attribute with <code>InetSocketAddress</code>.</td>
+          <td class="mono"><code>UdpEchoClient</code> was still using the deprecated <code>RemoteAddress</code>/<code>RemotePort</code> attributes, which compile fine but leave the port at 0. Switched to the unified <code>Remote</code> attribute with <code>InetSocketAddress</code>.</td>
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
         <tr>
@@ -394,7 +394,7 @@
     <p>A simulator can be internally consistent and still wrong, so correctness was checked against a real Linux network stack rather than asserted.</p>
     <ul>
       <li><strong>Environment choice</strong> — Linux Network Namespaces (<code>netns</code>), approved over virtual machines during community bonding, with hardware offloading disabled so that the kernel processed packets in a manner consistent with the simulator.</li>
-      <li><strong>Reference data</strong> — Flent test suites (including RRUL, ping, and TCP upload/download) executed across the namespace topology, producing <code>.flent.gz</code> result files and visualized with the Flent GUI as the ground truth to compare against.</li>
+      <li><strong>Reference data</strong> — Flent test suites (including RRUL, ping, and TCP upload/download) executed across the namespace topology, producing <code>.flent.gz</code> result files and visualized with the Flent GUI as the reference to compare against.</li>
       <li><strong>Simulated comparison</strong> — <code>flent-example.cc</code> extended with a <code>--tcpType</code> command-line argument so TCP Cubic plots at 10 ms and 80 ms RTT could be generated without recompiling.</li>
       <li><strong>Comparison process</strong> — ns-3 plots were checked side-by-side against Tom's reference testbed plots in a <a href="https://drive.google.com/file/d/1WM8U-3abIgfFEEg4JXF8A5Hy_YSVLYMP/view?usp=sharing" target="_blank">[shared comparison document]</a>. The first pass showed broadly similar shapes. A repeat run in the WSL <code>netns</code> environment the following week confirmed the ns-3 output lined up with the reference plots.</li>
       <li><strong>Plots &amp; reproduction guide</strong> — <a href="https://drive.google.com/drive/folders/1E0wqD1VRxGigd0gqwOzBP8w5x90VsXC0?usp=sharing">[Drive link]</a> — a folder with every plot generated for both the ns-3 and real-Flent testbeds, a guide PDF walking through how to reproduce each one on either side, and a side-by-side plot comparing the two testbeds' results directly.</li>
@@ -412,7 +412,7 @@ cd ns-3-dev
 git checkout GSoC-2026-flent-application
 
 <span class="cm"># configure and build</span>
-./ns3 configure --enable-tests --enable-examples -d optimized
+./ns3 configure --enable-tests --enable-examples 
 ./ns3 build
 
 <span class="cm"># run the Flent example</span>
