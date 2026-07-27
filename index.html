@@ -358,7 +358,7 @@
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
         <tr>
-          <td>DSCP markings were not set on the packets way back</td>
+          <td>DSCP markings were not being applied to TCP ACKs and UDP echo replies</td>
           <td class="mono">TCP ACKs and UDP echo replies both came back as CS0 regardless of the flow's actual class. Traced it through <code>SetAttribute -> m_tos -> SetIpTos -> SocketIpTosTag -> Ipv4L3Protocol</code> — <code>UdpEchoServer</code> already handled <code>Tos</code> correctly, <code>PacketSink</code> had the attribute but it was removed in a refactor in one of the earlier release.</td>
           <td><span class="badge badge-resolved">resolved</span></td>
         </tr>
